@@ -73,6 +73,8 @@ model Role {
   description
 
   status
+  is_system 内置角色（超级管理员、普通用户等）不能被删除或禁用，否则系统可能无人可登录
+  sort_order
 
   createdAt
   updatedAt
@@ -81,3 +83,9 @@ model Role {
 
   @@map("roles")
 }
+
+model UserRole {}
+
+model Permission {}
+
+model RolePermission {}
