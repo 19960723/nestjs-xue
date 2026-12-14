@@ -1,0 +1,83 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+用户管理
+- 用户可以注册、登录。
+- 用户具有用户名、手机号、邮箱、密码。
+- 用户可以被禁用、锁定或恢复。
+- 用户可以软删除。
+部门管理
+- 企业可以创建多个部门。
+- 部门支持多级组织结构。
+- 用户可以归属一个部门。
+- 部门可以设置负责人。
+角色管理
+- 用户可以拥有多个角色。
+- 一个角色可以分配给多个用户。
+- 角色可以关联多个权限。
+- 权限支持菜单、按钮和接口权限。
+
+model User {
+  username
+  nickname
+  avatar
+  phone
+  email
+  password_hash
+
+  departmentId
+
+  status
+  deleted_token
+
+  createdAt
+  updatedAt
+  deletedAt
+
+  createdBy
+  updatedBy
+
+
+  @@map("users")
+}
+
+model Department {
+  name
+  code
+  
+  parentId 父部门ID
+  leaderId 部门负责人
+
+  sort_order
+  status
+  level 层级深度
+
+  createdAt
+  updatedAt
+  deletedAt
+
+
+  @@map("departments")
+}
+
+model Role {
+  name
+  code
+  description
+
+  status
+
+  createdAt
+  updatedAt
+  deletedAt
+
+
+  @@map("roles")
+}
